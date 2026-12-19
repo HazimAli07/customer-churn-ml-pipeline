@@ -38,6 +38,12 @@ trade-off of sending some retention offers to customers who would have stayed.
 
 ![Confusion matrix](reports/figures/confusion_matrix.png)
 
+## What the threshold means for a retention team
+
+At the default threshold, **581 of 1,409** held-out customers would enter the review queue. The model flagged **293** actual churners and **288** customers who stayed. It missed **81** churners.
+
+That is a workload estimate under the model’s default rule. A business would also need the cost per contact and the effectiveness of a retention offer before selecting an operating threshold.
+
 ## Model Workflow
 
 1. Load and validate the IBM Telco Customer Churn data.
