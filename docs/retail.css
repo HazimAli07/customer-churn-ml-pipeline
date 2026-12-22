@@ -1,0 +1,61 @@
+:root {
+  color-scheme: light;
+  --paper: #e6ebf0; --white: #f3f6f8; --ink: #202c38; --dark: #273c50;
+  --muted: #495f71; --red: #ad402f; --rest: #bbcbd6; --line: #a5b7c6;
+  font-family: "Avenir Next", Avenir, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+a { color: inherit; text-underline-offset: .25em; }
+.sheet { width: min(1210px, calc(100% - 76px)); margin-inline: auto; }
+header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem; border-bottom: 1px solid var(--ink); padding: 1rem 0; }
+.wordmark { font-family: Georgia, serif; font-weight: 700; font-size: 1.22rem; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: clamp(.55rem, 2vw, 1.5rem); font-size: .81rem; }
+nav a { text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.hero { display: flex; align-items: end; justify-content: space-between; gap: 1rem 2.25rem; padding-block: clamp(1.25rem, 5vw, 3.4rem) 1.4rem; }
+.hero > p { width: min(100%, 290px); margin: 0 0 .22rem; color: var(--muted); line-height: 1.6; }
+h1, h2, h3 { margin: 0; line-height: .94; letter-spacing: -.055em; }
+h1 { font-size: clamp(2.95rem, 9.3vw, 8.2rem); font-weight: 800; }
+h2 { font-size: clamp(1.7rem, 3vw, 2.9rem); }
+h3 { font-size: 1.18rem; }
+.kicker { font: 700 .73rem/1.35 system-ui; letter-spacing: .105em; text-transform: uppercase; margin: 0 0 .49rem; }
+.plan { display: grid; grid-template-columns: minmax(200px,.37fr) 1fr; min-height: 400px; }
+.controls { background: var(--dark); color: #f4f8fa; padding: clamp(1rem, 2.2vw, 1.85rem); }
+.controls label { display: grid; gap: .35rem; margin: .9rem 0; font-size: .77rem; font-weight: 650; }
+select { width: 100%; min-height: 40px; border-radius: 0; border: 1px solid #91a9bc; padding: .35rem .5rem; font: inherit; color: var(--ink); background: var(--white); }
+:focus-visible { outline: 3px solid #c36350; outline-offset: 2px; }
+dl, dd { margin: 0; }
+.controls dl { padding-top: .36rem; }
+.controls dl > div { border-top: 1px solid #6a8193; padding: .48rem 0; }
+dt { font-size: .77rem; }
+dd { font-weight: 760; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.desk { background: var(--white); padding: clamp(1.1rem, 3vw, 2.05rem); border: 1px solid var(--line); border-left: 0; }
+.desk-head { display: flex; justify-content: space-between; align-items: end; gap: .85rem; flex-wrap: wrap; }
+.desk-head > p { margin: 0; color: var(--muted); font-size: .86rem; font-variant-numeric: tabular-nums; }
+.definition, .legend { color: var(--muted); font-size: .82rem; }
+#comparison article { margin-block: .88rem; }
+.compare-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .24rem .8rem; padding-bottom: .36rem; font-size: .81rem; }
+.compare-head strong { font-variant-numeric: tabular-nums; }
+.bar { height: 27px; background: var(--rest); }
+.bar span { display: block; height: 100%; background: var(--red); }
+.legend { display: flex; align-items: center; gap: .33rem; flex-wrap: wrap; }
+.legend span { display: inline-block; width: .8rem; height: .8rem; }
+.flag { background: var(--red); }
+.return { background: var(--rest); margin-left: .6rem; }
+.rule { border-top: 1px solid var(--line); margin-block: .8rem; }
+#summary { display: flex; flex-wrap: wrap; gap: .55rem 1.6rem; }
+#summary dd { font-size: 1.03rem; }
+.method { padding-block: 1.85rem 1.05rem; display: grid; grid-template-columns: .75fr 1fr; gap: 1.45rem; }
+.method p:not(.kicker), footer { font-size: .86rem; line-height: 1.52; color: var(--muted); }
+.method article + article p { margin-bottom: .55rem; }
+footer { border-top: 1px solid var(--line); display: flex; align-items: baseline; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; padding-block: .9rem 1.25rem; }
+footer p { margin: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 730px) {
+  .sheet { width: calc(100% - 30px); }
+  .hero { flex-direction: column; align-items: start; }
+  .hero > p { width: auto; }
+  .plan, .method { grid-template-columns: 1fr; }
+  .desk { border-left: 1px solid var(--line); }
+}

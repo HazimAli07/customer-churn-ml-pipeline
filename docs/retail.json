@@ -1,0 +1,196 @@
+{
+  "source": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+  "archive": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+  "worksheets": [
+    {
+      "sheet": "Year 2009-2010",
+      "rows": 525461
+    },
+    {
+      "sheet": "Year 2010-2011",
+      "rows": 541910
+    }
+  ],
+  "quality": {
+    "sourceRows": 1067371,
+    "missingCustomerRows": 243007,
+    "otherExcludedRows": 18815,
+    "duplicateRows": 26126,
+    "eligiblePurchaseLines": 779423,
+    "identifiedCustomers": 5878,
+    "firstPurchaseDate": "2009-12-01",
+    "lastPurchaseDate": "2011-12-09"
+  },
+  "lookbackDays": 90,
+  "outcomeDays": 60,
+  "cutoffs": {
+    "train": [
+      "2010-06-01",
+      "2010-08-01",
+      "2010-10-01",
+      "2010-12-01"
+    ],
+    "validation": [
+      "2011-04-01"
+    ],
+    "test": [
+      "2011-10-01"
+    ]
+  },
+  "features": [
+    "recency",
+    "orders",
+    "spend",
+    "products",
+    "observed_tenure",
+    "order_days"
+  ],
+  "rates": [
+    5,
+    10,
+    15,
+    25,
+    40
+  ],
+  "trainCohortRows": 8939,
+  "trainUniqueCustomers": 3965,
+  "evaluations": {
+    "validation": {
+      "eligible": 1776,
+      "inactive": 918,
+      "ranking": {
+        "model": {
+          "averagePrecision": 0.7048969434678559,
+          "rocAuc": 0.7314522804718883,
+          "workload": [
+            {
+              "rate": 5,
+              "contacted": 89,
+              "inactiveContacted": 67
+            },
+            {
+              "rate": 10,
+              "contacted": 178,
+              "inactiveContacted": 139
+            },
+            {
+              "rate": 15,
+              "contacted": 267,
+              "inactiveContacted": 202
+            },
+            {
+              "rate": 25,
+              "contacted": 444,
+              "inactiveContacted": 333
+            },
+            {
+              "rate": 40,
+              "contacted": 711,
+              "inactiveContacted": 506
+            }
+          ]
+        },
+        "baseline": {
+          "averagePrecision": 0.5795956637826821,
+          "rocAuc": 0.5825258619376267,
+          "workload": [
+            {
+              "rate": 5,
+              "contacted": 89,
+              "inactiveContacted": 55
+            },
+            {
+              "rate": 10,
+              "contacted": 178,
+              "inactiveContacted": 113
+            },
+            {
+              "rate": 15,
+              "contacted": 267,
+              "inactiveContacted": 166
+            },
+            {
+              "rate": 25,
+              "contacted": 444,
+              "inactiveContacted": 278
+            },
+            {
+              "rate": 40,
+              "contacted": 711,
+              "inactiveContacted": 424
+            }
+          ]
+        }
+      }
+    },
+    "test": {
+      "eligible": 2151,
+      "inactive": 880,
+      "ranking": {
+        "model": {
+          "averagePrecision": 0.5537355568607975,
+          "rocAuc": 0.6809983191474144,
+          "workload": [
+            {
+              "rate": 5,
+              "contacted": 108,
+              "inactiveContacted": 67
+            },
+            {
+              "rate": 10,
+              "contacted": 216,
+              "inactiveContacted": 126
+            },
+            {
+              "rate": 15,
+              "contacted": 323,
+              "inactiveContacted": 184
+            },
+            {
+              "rate": 25,
+              "contacted": 538,
+              "inactiveContacted": 309
+            },
+            {
+              "rate": 40,
+              "contacted": 861,
+              "inactiveContacted": 462
+            }
+          ]
+        },
+        "baseline": {
+          "averagePrecision": 0.4705194931106793,
+          "rocAuc": 0.5580247299907016,
+          "workload": [
+            {
+              "rate": 5,
+              "contacted": 108,
+              "inactiveContacted": 62
+            },
+            {
+              "rate": 10,
+              "contacted": 216,
+              "inactiveContacted": 119
+            },
+            {
+              "rate": 15,
+              "contacted": 323,
+              "inactiveContacted": 161
+            },
+            {
+              "rate": 25,
+              "contacted": 538,
+              "inactiveContacted": 266
+            },
+            {
+              "rate": 40,
+              "contacted": 861,
+              "inactiveContacted": 413
+            }
+          ]
+        }
+      }
+    }
+  },
+  "archiveSha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb"
+}

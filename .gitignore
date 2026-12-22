@@ -14,3 +14,6 @@ artifacts/*.joblib
 .DS_Store
 .vscode/
 .idea/
+
+# Local UCI workbook archive
+/online-retail-ii.zip

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Compare retail retention outreach against a recency baseline using the UCI Online Retail II dataset.">
+  <meta name="theme-color" content="#e6ebf0">
+  <title>Retention Desk | Hazim Ali</title>
+  <link rel="stylesheet" href="retail.css">
+  <script src="retail.mjs" type="module"></script>
+</head>
+<body>
+  <header class="sheet">
+    <a href="./" class="wordmark">Retention Desk</a>
+    <nav aria-label="Main"><a href="#plan">Outreach planner</a><a href="#method">Study design</a><a href="https://github.com/HazimAli07/customer-churn-ml-pipeline">GitHub ↗</a></nav>
+  </header>
+  <main class="sheet">
+    <div class="hero">
+      <div><p class="kicker">UK online retail · 2009–2011</p><h1>Who comes back?</h1></div>
+      <p>Plan a fixed-size outreach list. Compare a purchase-history model with a simple days-since-last-order ranking.</p>
+    </div>
+    <p id="status" role="status">Loading the evaluation…</p>
+    <section class="plan" id="plan" aria-label="Outreach planner" hidden>
+      <aside class="controls">
+        <h2>Outreach plan</h2>
+        <label>Evaluation cohort
+          <select id="split"><option value="test">October holdout</option><option value="validation">April validation</option></select>
+        </label>
+        <label>Share of customers to contact
+          <select id="rate"></select>
+        </label>
+        <dl id="context"></dl>
+      </aside>
+      <div class="desk">
+        <div class="desk-head">
+          <div><p class="kicker">Observed outcomes</p><h2>Who makes the list?</h2></div>
+          <p id="cohort"></p>
+        </div>
+        <p class="definition">An inactive customer placed no qualifying order in the next 60 days.</p>
+        <div id="comparison" aria-live="polite"></div>
+        <div class="legend"><span class="flag"></span> Became inactive <span class="return"></span> Purchased again</div>
+        <div class="rule"></div>
+        <dl id="summary"></dl>
+      </div>
+    </section>
+    <section class="method" id="method" aria-labelledby="method-title">
+      <div><p class="kicker">Source</p><h2 id="method-title">1,067,371 retail lines.</h2><p id="quality">Source: Online Retail II, UCI.</p></div>
+      <div><p class="kicker">Eligibility and validation</p><p>Eligible shoppers had made a purchase in the previous 90 days. All features use orders placed before the cohort’s cutoff. The October holdout follows an earlier validation cohort.</p><p>Inactivity measures the absence of a purchase during the observation window. It cannot identify permanent churn or measure whether outreach changes behaviour.</p><p><a href="retail.json">Open the cohort and evaluation data ↗</a></p></div>
+    </section>
+  </main>
+  <footer class="sheet"><p>Hazim Ali · Daqing Chen, <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii">Online Retail II</a>, UCI · CC BY 4.0</p><a href="https://github.com/HazimAli07/customer-churn-ml-pipeline">Original telecom benchmark and source code ↗</a></footer>
+</body>
+</html>

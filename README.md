@@ -2,10 +2,34 @@
 
 [![Tests](https://github.com/HazimAli07/customer-churn-ml-pipeline/actions/workflows/tests.yml/badge.svg)](https://github.com/HazimAli07/customer-churn-ml-pipeline/actions/workflows/tests.yml)
 
-An end-to-end classification project that identifies telecom customers at risk
-of leaving. The project uses a reproducible scikit-learn pipeline to clean
-mixed data, prevent preprocessing leakage, train a logistic-regression model,
-and evaluate performance with business-relevant metrics.
+[Open Retention Desk](https://hazimali07.github.io/customer-churn-ml-pipeline/) to compare retail outreach policies on a chronological holdout from real transaction records.
+
+## Real-data study: retail inactivity
+
+The UCI **Online Retail II** release contains **1,067,371 line items** from a UK online retailer across December 2009 to December 2011. The pipeline reconciled 779,423 qualifying purchase lines after excluding 243,007 missing-customer rows, 18,815 other non-qualifying rows and 26,126 exact duplicates among the remaining rows.
+
+At each cutoff, eligible customers had purchased in the prior 90 days. The label indicates no qualifying order in the following 60 days. The model uses recency, invoice frequency, purchase value, product variety, observed tenure and purchase days from before the cutoff. The baseline ranks by days since the last order.
+
+| October 2011 holdout | Purchase-history model | Recency ranking |
+| --- | ---: | ---: |
+| Average precision | 55.4% | 47.1% |
+| ROC AUC | 0.681 | 0.558 |
+| Inactive among the 216 selected at the 10% outreach scenario | 126 | 119 |
+| Selected customers who purchased again | 90 | 97 |
+
+The test cohort contained 2,151 eligible customers, of whom 880 made no qualifying purchase in 60 days. The same shopper can appear across cohorts. Inactivity applies only to the 60-day horizon, and the simulation does not estimate outreach effectiveness. [Evaluation evidence](docs/retail.json)
+
+```bash
+python -m pip install -r requirements-retail.txt
+curl --fail --location 'https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip' -o online-retail-ii.zip
+python -m src.retail_retention online-retail-ii.zip
+```
+
+Source: Chen, D. (2012). *Online Retail II*. UCI Machine Learning Repository. [DOI](https://doi.org/10.24432/C5CG6D) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+## Original telecom benchmark
+
+The rest of this README covers the existing IBM Telco sample. The original scikit-learn pipeline handles mixed numeric and categorical data and keeps preprocessing within the training fold.
 
 ## Business Goal
 
